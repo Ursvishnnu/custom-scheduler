@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: power-models
+  namespace: kube-system
+data:
+  power-models.json: |
+    

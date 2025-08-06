@@ -1,0 +1,32 @@
+Enhanced Energy Usage Summary (Based on Kepler Metrics)
+=========================================
+
+Test completed at: 2025-05-31 07:45:28
+Test duration: 40.1 minutes
+
+Average energy usage rate (last 15 minutes):
+  Default Scheduler: 891.41 Joules/interval
+  PEAKS Scheduler:   821.27 Joules/interval
+
+Energy savings with PEAKS: 7.87%
+
+Energy breakdown by component (Joules/interval):
+  Default Scheduler:
+    DRAM:     8561.76
+    Package:  95952.34
+    Platform: 4079.13
+    Other:    0.69
+
+  PEAKS Scheduler:
+    DRAM:     10016.08
+    Package:  111602.04
+    Platform: 4657.17
+    Other:    0.73
+
+Node utilization observations:
+  Default Scheduler: Pods spread across nodes, leading to lower per-node utilization
+  PEAKS Scheduler: Pods packed on energy-efficient nodes, leading to higher utilization on fewer nodes
+
+Conclusion:
+  The PEAKS scheduler demonstrates significant energy savings by intelligently
+  placing and packing pods on energy-efficient nodes, especially as utilization increases.

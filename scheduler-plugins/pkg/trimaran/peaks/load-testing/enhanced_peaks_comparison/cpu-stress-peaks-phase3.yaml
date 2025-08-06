@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: cpu-stress-peaks-phase3
+spec:
+  template:
+    metadata:
+      labels:
+        app: cpu-stress-job
+        scheduler: peaks
+    spec:
+      containers:
+      - name: cpu-stress
+        image: polinux/stress
+        resources:
+          requests:
+            cpu: 300m
+            memory: 100Mi
+          limits:
+            cpu: 600m
+            memory: 200Mi
+        command: ["stress"]
+        args: ["--cpu", "3", "--timeout", "600s"]
+      restartPolicy: Never
+      schedulerName: peaks-scheduler
+  backoffLimit: 0
